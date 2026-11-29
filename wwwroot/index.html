@@ -3,24 +3,95 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Аудитории</title>
+    <meta name="description" content="Выбор учебной аудитории и бронирование времени занятия.">
+    <title>Бронирование аудиторий</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
 </head>
 <body>
-    <main class="page">
-        <h1>Учебные аудитории</h1>
-        <section class="panel">
-            <h2>Выбор аудитории</h2>
-            <form class="capacity-filter" id="capacity-form">
-                <label for="capacity">Минимум мест</label>
-                <input id="capacity" type="number" min="1" placeholder="Любое">
-                <button class="button secondary" type="submit">Показать</button>
-                <button class="text-button" id="reset" type="button">Сбросить</button>
-            </form>
-            <p id="message" role="status"></p>
-            <div class="room-grid" id="rooms"></div>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="/" aria-label="Аудитории — главная">
+                <span class="brand-icon" aria-hidden="true">А</span>
+                <span>Аудитории<span class="brand-note">Планирование занятий</span></span>
+            </a>
+            <span class="today" id="today"></span>
+        </div>
+    </header>
+
+    <main id="main" class="page">
+        <section class="intro" aria-labelledby="page-title">
+            <p class="eyebrow">Удобное время. Подходящее место.</p>
+            <h1 id="page-title">Бронирование аудиторий</h1>
+            <p class="intro-text">Выберите помещение и время занятия. Мы проверим, что ваша бронь не пересекается с другими.</p>
         </section>
+
+        <div class="workspace">
+            <section class="panel rooms-panel" aria-labelledby="rooms-title">
+                <div class="section-heading">
+                    <div class="heading-group"><span class="step" aria-hidden="true">01</span><h2 id="rooms-title">Выберите аудиторию</h2></div>
+                    <span class="count" id="room-count">Загрузка…</span>
+                </div>
+                <form class="capacity-filter" id="capacity-form">
+                    <label for="capacity">Минимум мест</label>
+                    <input id="capacity" name="capacity" type="number" min="1" max="2147483647" step="1" placeholder="Любое" inputmode="numeric">
+                    <button type="submit" class="button secondary" id="capacity-submit">Показать</button>
+                    <button type="button" class="text-button" id="capacity-reset">Сбросить</button>
+                </form>
+                <p class="section-message" id="rooms-message" role="status" hidden></p>
+                <div class="room-grid" id="rooms" aria-busy="true"></div>
+            </section>
+
+            <section class="panel booking-panel" aria-labelledby="booking-title">
+                <div class="heading-group"><span class="step" aria-hidden="true">02</span><h2 id="booking-title">Новая бронь</h2></div>
+                <p class="panel-description">Укажите, кто и когда будет проводить занятие.</p>
+                <form id="booking-form" class="booking-form">
+                    <label for="booking-room">Аудитория</label>
+                    <select id="booking-room" name="roomId" required>
+                        <option value="">Выберите аудиторию</option>
+                    </select>
+                    <label for="teacher">ФИО преподавателя</label>
+                    <input id="teacher" name="teacherName" type="text" maxlength="100" placeholder="Иванов Иван Иванович" autocomplete="name" required>
+                    <label for="booking-date">Дата занятия</label>
+                    <input id="booking-date" name="date" type="date" required>
+                    <div class="time-fields">
+                        <div><label for="start-time">Начало</label><input id="start-time" name="startTime" type="time" step="60" value="10:00" required></div>
+                        <div><label for="end-time">Окончание</label><input id="end-time" name="endTime" type="time" step="60" value="11:30" required></div>
+                    </div>
+                    <p class="form-hint">Начало должно быть раньше окончания. Бронь действует в пределах одного дня.</p>
+                    <p class="message" id="booking-message" role="status" hidden></p>
+                    <button type="submit" class="button primary" id="booking-submit" disabled>Забронировать</button>
+                </form>
+            </section>
+        </div>
+
+        <section class="panel reservations-panel" aria-labelledby="reservations-title">
+            <div class="section-heading">
+                <div><h2 id="reservations-title">Бронирования</h2><p class="panel-description">Занятое время и данные преподавателей.</p></div>
+                <span class="count" id="booking-count">Загрузка…</span>
+            </div>
+            <form class="reservations-filter" id="reservations-filter">
+                <div><label for="filter-room">Аудитория</label><select id="filter-room" name="roomId"><option value="">Все аудитории</option></select></div>
+                <div><label for="filter-date">Дата</label><input id="filter-date" name="date" type="date"></div>
+                <button type="submit" class="button secondary">Показать</button>
+                <button type="button" class="text-button" id="all-dates">Все даты</button>
+            </form>
+            <p class="message" id="reservations-message" role="status" hidden></p>
+            <div class="table-wrap" id="bookings-table" hidden>
+                <table>
+                    <thead><tr><th scope="col">Аудитория</th><th scope="col">Дата</th><th scope="col">Время</th><th scope="col">Преподаватель</th><th scope="col"><span class="sr-only">Действие</span></th></tr></thead>
+                    <tbody id="bookings"></tbody>
+                </table>
+            </div>
+            <div class="empty-state" id="empty-state" hidden>
+                <span class="empty-icon" aria-hidden="true">↗</span>
+                <h3>Бронирований пока нет</h3>
+                <p>На выбранную дату или аудиторию записей нет.<br>Создайте бронь или измените фильтры.</p>
+            </div>
+        </section>
+        <footer class="page-footer"><span>Всё готово к вашему занятию.</span><span>Соседние интервалы разрешены: 10:00–11:30 и 11:30–12:30.</span></footer>
     </main>
 </body>
 </html>
