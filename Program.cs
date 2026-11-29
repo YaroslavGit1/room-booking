@@ -23,6 +23,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddSingleton<Database>();
 builder.Services.AddScoped<RoomRepository>();
+builder.Services.AddScoped<BookingRepository>();
 
 await using var app = builder.Build();
 app.Services.GetRequiredService<Database>().Initialize();
