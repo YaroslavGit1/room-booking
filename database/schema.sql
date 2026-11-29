@@ -20,6 +20,17 @@ CREATE TABLE IF NOT EXISTS Bookings (
 
 CREATE INDEX IF NOT EXISTS IX_Bookings_Room_Date ON Bookings (RoomId, Date);
 
+CREATE TRIGGER IF NOT EXISTS PreventOverlappingBookings
+BEFORE INSERT ON Bookings
+WHEN EXISTS (
+    SELECT 1 FROM Bookings
+    WHERE RoomId = NEW.RoomId AND Date = NEW.Date
+      AND NEW.StartTime < EndTime AND NEW.EndTime > StartTime
+)
+BEGIN
+    SELECT RAISE(ABORT, 'BOOKING_CONFLICT');
+END;
+
 INSERT OR IGNORE INTO Rooms (Id, Number, Capacity, Equipment) VALUES
     (1, '101', 24, 'Доска, телевизор'),
     (2, '102', 30, 'Проектор, доска'),
