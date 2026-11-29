@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\User\\Documents\\ChatGptWorks\\Web\\RoomBooking_6_этапов_для_Git\\01_Аудитории_и_база\\RoomBooking.csproj": {}
+    "C:\\Users\\User\\Documents\\ChatGptWorks\\Web\\RoomBooking_6_этапов_для_Git\\06_Запуск_и_документация\\RoomBooking.csproj": {}
   },
   "projects": {
-    "C:\\Users\\User\\Documents\\ChatGptWorks\\Web\\RoomBooking_6_этапов_для_Git\\01_Аудитории_и_база\\RoomBooking.csproj": {
+    "C:\\Users\\User\\Documents\\ChatGptWorks\\Web\\RoomBooking_6_этапов_для_Git\\06_Запуск_и_документация\\RoomBooking.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\User\\Documents\\ChatGptWorks\\Web\\RoomBooking_6_этапов_для_Git\\01_Аудитории_и_база\\RoomBooking.csproj",
+        "projectUniqueName": "C:\\Users\\User\\Documents\\ChatGptWorks\\Web\\RoomBooking_6_этапов_для_Git\\06_Запуск_и_документация\\RoomBooking.csproj",
         "projectName": "RoomBooking",
-        "projectPath": "C:\\Users\\User\\Documents\\ChatGptWorks\\Web\\RoomBooking_6_этапов_для_Git\\01_Аудитории_и_база\\RoomBooking.csproj",
+        "projectPath": "C:\\Users\\User\\Documents\\ChatGptWorks\\Web\\RoomBooking_6_этапов_для_Git\\06_Запуск_и_документация\\RoomBooking.csproj",
         "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\User\\Documents\\ChatGptWorks\\Web\\RoomBooking_6_этапов_для_Git\\01_Аудитории_и_база\\obj\\",
+        "outputPath": "C:\\Users\\User\\Documents\\ChatGptWorks\\Web\\RoomBooking_6_этапов_для_Git\\06_Запуск_и_документация\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",
