@@ -38,7 +38,8 @@ app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
 }));
 app.UseSwagger();
 app.UseSwaggerUI();
-app.MapGet("/", () => Results.Redirect("/swagger"));
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.MapControllers();
 
 await app.StartAsync();
@@ -50,6 +51,7 @@ foreach (var address in addresses)
         .Replace("://+:", "://127.0.0.1:"));
     if (local.Host == "0.0.0.0") local.Host = "127.0.0.1";
     if (local.Host.Trim('[', ']') == "::") local.Host = "::1";
-    Console.WriteLine($"\nSwagger: {new Uri(local.Uri, "swagger")}");
+    Console.WriteLine($"\nСайт:    {local.Uri}");
+    Console.WriteLine($"Swagger: {new Uri(local.Uri, "swagger")}");
 }
 await app.WaitForShutdownAsync();
