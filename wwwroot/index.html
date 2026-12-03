@@ -93,5 +93,14 @@
         </section>
         <footer class="page-footer"><span>Всё готово к вашему занятию.</span><span>Соседние интервалы разрешены: 10:00–11:30 и 11:30–12:30.</span></footer>
     </main>
+    <dialog id="cancel-booking-dialog" class="confirmation-dialog" aria-labelledby="cancel-dialog-title" aria-describedby="cancel-dialog-details">
+        <h2 id="cancel-dialog-title">Отменить бронирование?</h2>
+        <p id="cancel-dialog-details" class="dialog-details"></p>
+        <p class="dialog-hint">После отмены это время снова будет доступно.</p>
+        <form method="dialog" class="dialog-actions">
+            <button type="submit" class="button secondary" value="keep" autofocus>Оставить бронь</button>
+            <button type="submit" class="button danger" value="cancel-booking">Отменить бронь</button>
+        </form>
+    </dialog>
 </body>
 </html>

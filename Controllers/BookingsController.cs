@@ -8,6 +8,8 @@ namespace RoomBooking.Controllers;
 
 [ApiController]
 [Route("api/bookings")]
+[ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
+[ProducesResponseType(typeof(object), StatusCodes.Status500InternalServerError)]
 public class BookingsController : ControllerBase
 {
     private readonly BookingRepository _bookings;
@@ -20,6 +22,8 @@ public class BookingsController : ControllerBase
     }
 
     [HttpGet]
+    [ProducesResponseType(typeof(List<Booking>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(object), StatusCodes.Status400BadRequest)]
     public ActionResult<List<Booking>> GetAll(
         [FromQuery, Range(1, int.MaxValue)] int? roomId, [FromQuery] string? date)
     {
@@ -30,6 +34,8 @@ public class BookingsController : ControllerBase
     }
 
     [HttpGet("{id:int}")]
+    [ProducesResponseType(typeof(Booking), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(object), StatusCodes.Status404NotFound)]
     public ActionResult<Booking> GetById(int id)
     {
         var booking = _bookings.GetById(id);
@@ -37,6 +43,9 @@ public class BookingsController : ControllerBase
     }
 
     [HttpPost]
+    [ProducesResponseType(typeof(Booking), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(object), StatusCodes.Status404NotFound)]
+    [ProducesResponseType(typeof(object), StatusCodes.Status409Conflict)]
     public ActionResult<Booking> Create(BookingInput input)
     {
         if (_rooms.GetById(input.RoomId) is null)
@@ -48,6 +57,8 @@ public class BookingsController : ControllerBase
     }
 
     [HttpDelete("{id:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(object), StatusCodes.Status404NotFound)]
     public IActionResult Delete(int id)
     {
         if (!_bookings.Delete(id))

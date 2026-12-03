@@ -7,6 +7,8 @@ const startInput = document.querySelector("#start-time");
 const endInput = document.querySelector("#end-time");
 const filterRoom = document.querySelector("#filter-room");
 const filterDate = document.querySelector("#filter-date");
+const cancelDialog = document.querySelector("#cancel-booking-dialog");
+const cancelDialogDetails = document.querySelector("#cancel-dialog-details");
 let rooms = [];
 let roomsRequest = 0;
 let bookingsRequest = 0;
@@ -205,10 +207,21 @@ async function submitBooking(event) {
     }
 }
 
+function confirmCancellation(booking) {
+    cancelDialogDetails.textContent = "Аудитория " + roomNumber(booking.roomId) + " · "
+        + formatDate(booking.date) + ", " + booking.startTime + "–" + booking.endTime
+        + ". Преподаватель: " + booking.teacherName + ".";
+    cancelDialog.returnValue = "keep";
+    return new Promise(resolve => {
+        cancelDialog.addEventListener("close", () => {
+            resolve(cancelDialog.returnValue === "cancel-booking");
+        }, { once: true });
+        cancelDialog.showModal();
+    });
+}
+
 async function cancelBooking(booking, button) {
-    const text = "Отменить бронь аудитории " + roomNumber(booking.roomId) + " на "
-        + formatDate(booking.date) + ", " + booking.startTime + "–" + booking.endTime + "?";
-    if (!confirm(text)) return;
+    if (!await confirmCancellation(booking)) return;
     button.disabled = true;
     try {
         await request("/api/bookings/" + booking.id, { method: "DELETE" });

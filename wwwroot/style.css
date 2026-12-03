@@ -89,6 +89,14 @@ td:first-child { font-weight: 650; }
 .cancel-cell { text-align: right; }
 .cancel-button { color: #986268; background: transparent; border: 1px solid #ecdfe1; border-radius: 7px; min-height: 35px; padding: 6px 11px; font-size: 12px; }
 .cancel-button:hover { background: #fff1f1; color: #a33a3a; }
+.confirmation-dialog { width: min(460px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 28px; border: 1px solid var(--border); border-radius: 16px; background: white; color: #20283b; box-shadow: 0 20px 70px #20283b30; }
+.confirmation-dialog::backdrop { background: #20283b66; }
+.dialog-details { margin: 18px 0 10px; font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+.dialog-hint { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+.dialog-actions .button { flex: 1; }
+.danger { background: #a33a3a; color: white; }
+.danger:hover:not(:disabled) { background: #882e2e; }
 .empty-state { text-align: center; padding: 28px 12px 24px; }
 .empty-icon { width: 42px; height: 42px; display: grid; place-items: center; margin: 0 auto 10px; border-radius: 12px; background: #f1f3f8; color: #7e8aa4; font-size: 22px; }
 .empty-state h3 { font-size: 15px; font-weight: 600; margin: 0 0 7px; }

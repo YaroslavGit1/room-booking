@@ -53,3 +53,15 @@ GET {{baseUrl}}/api/bookings/{{bookingId}}
 
 ### Отменить бронь — ожидается 204
 DELETE {{baseUrl}}/api/bookings/{{bookingId}}
+
+### Неправильный порядок времени — ожидается 400
+POST {{baseUrl}}/api/bookings
+Content-Type: application/json
+
+{
+  "roomId": 1,
+  "teacherName": "Сидоров Сергей Сергеевич",
+  "date": "2026-12-10",
+  "startTime": "12:00",
+  "endTime": "11:00"
+}
